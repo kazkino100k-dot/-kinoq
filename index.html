@@ -6,286 +6,175 @@
 <title>KinoQ — Онлайн кинотеатр</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #101014;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  padding: 18px;
-  background: #19191f;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 30px;
-  font-weight: bold;
-  color: #ff3030;
-}
-
-nav {
-  color: #ddd;
-  font-size: 13px;
-}
-
-.hero {
-  padding: 55px 20px;
-  background: linear-gradient(120deg, #17121c, #49232d);
-}
-
-.hero h1 {
-  font-size: 34px;
-  margin: 0 0 12px;
-}
-
-.hero p {
-  color: #ccc;
-  line-height: 1.5;
-}
-
-.btn {
-  background: #e52b36;
-  color: white;
-  padding: 13px 22px;
-  border: 0;
-  border-radius: 7px;
-  font-size: 16px;
-}
-
-section {
-  padding: 20px;
-}
-
-.search {
-  width: 100%;
-  padding: 15px;
-  background: #202027;
-  border: 1px solid #393941;
-  border-radius: 8px;
-  color: white;
-  font-size: 16px;
-  margin-bottom: 15px;
-}
-
-.filters {
-  display: flex;
-  gap: 9px;
-  overflow-x: auto;
-  padding-bottom: 15px;
-}
-
-.filters button {
-  background: #292930;
-  color: white;
-  border: 0;
-  padding: 10px 16px;
-  border-radius: 20px;
-  white-space: nowrap;
-}
-
-.filters button.active {
-  background: #e52b36;
-}
-
-.movies {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-}
-
-.card {
-  background: #202027;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.poster {
-  height: 220px;
-  background-size: cover;
-  background-position: center;
-}
-
-.card h3 {
-  padding: 0 10px;
-  font-size: 16px;
-}
-
-.card p {
-  padding: 0 10px;
-  color: #aaa;
-  font-size: 13px;
-}
-
-.rating {
-  color: #ffc107 !important;
-}
-
-.card button {
-  margin: 0 10px 12px;
-  padding: 9px 12px;
-  background: #e52b36;
-  border: 0;
-  color: white;
-  border-radius: 6px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #888;
-}
-
-#empty {
-  color: #aaa;
-  display: none;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
+header{padding:18px 5%;background:#19191f;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:30px;font-weight:bold;color:#ff3030}
+nav a{color:#ddd;text-decoration:none;margin-left:15px}
+.hero{padding:55px 5%;background:linear-gradient(120deg,#17121c,#49232d)}
+.hero h1{font-size:36px;margin:0 0 12px}
+.hero p{color:#ddd;line-height:1.6}
+button{background:#ff3030;color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer;font-weight:bold}
+button:hover{background:#d91e1e}
+.container{padding:25px 5%}
+.search{width:100%;padding:14px;border-radius:8px;border:1px solid #444;background:#202027;color:white;font-size:16px;margin:15px 0}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.categories button{background:#292930}
+.categories button.active{background:#ff3030}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:18px}
+.card{background:#1d1d24;border-radius:10px;overflow:hidden}
+.poster{height:210px;background:linear-gradient(135deg,#292938,#63323c);display:flex;align-items:center;justify-content:center;font-size:55px}
+.card-info{padding:12px}
+.card h3{margin:5px 0;font-size:17px}
+.card p{color:#aaa;font-size:13px}
+.watch{width:100%;margin-top:8px}
+#playerPage{display:none;padding:25px 5%}
+#playerPage video{width:100%;max-height:65vh;background:black;border-radius:10px}
+#playerPage h2{margin-top:20px}
+.back{margin-bottom:20px;background:#333}
+footer{text-align:center;padding:25px;color:#888;background:#19191f;margin-top:30px}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">KinoQ</div>
-  <nav>Басты бет　Фильмдер　Сериалдар</nav>
+<div class="logo">KinoQ</div>
+<nav>
+<a href="#" onclick="home()">Басты бет</a>
+<a href="#movies">Фильмдер</a>
+<a href="#movies">Сериалдар</a>
+</nav>
 </header>
 
-<div class="hero">
-  <h1>Кино әлеміне қош келдің!</h1>
-  <p>Өзіңе ұнайтын фильмдер мен сериалдарды KinoQ-дан тап.</p>
-  <button class="btn"
-  onclick="document.getElementById('films').scrollIntoView()">
-  Фильмдерді көру
-  </button>
-</div>
+<section class="hero" id="hero">
+<h1>Кино әлеміне қош келдің!</h1>
+<p>Өзіңе ұнайтын фильмдер мен сериалдарды KinoQ-дан тап.</p>
+<button onclick="document.getElementById('movies').scrollIntoView()">Фильмдерді көру</button>
+</section>
 
-<section id="films">
-
+<main class="container" id="catalog">
 <h2>🔥 Танымал фильмдер</h2>
+<input class="search" id="search" placeholder="Кино іздеу..." oninput="filterMovies()">
 
-<input
-  class="search"
-  id="search"
-  type="text"
-  placeholder="🔎 Фильм атауын іздеу..."
-  oninput="filterMovies()"
->
-
-<div class="filters">
-  <button class="active" onclick="chooseCategory('Барлығы',this)">Барлығы</button>
-  <button onclick="chooseCategory('Фильм',this)">Фильмдер</button>
-  <button onclick="chooseCategory('Сериал',this)">Сериалдар</button>
+<div class="categories">
+<button class="active" onclick="filterCategory('all',this)">Барлығы</button>
+<button onclick="filterCategory('film',this)">Фильмдер</button>
+<button onclick="filterCategory('series',this)">Сериалдар</button>
 </div>
 
-<div class="movies" id="movieList">
+<div class="grid" id="movies">
 
-<div class="card" data-title="Интерстеллар" data-category="Фильм">
-  <div class="poster" style="background-image:url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=500')"></div>
-  <h3>Интерстеллар</h3>
-  <p>Ғылыми фантастика</p>
-  <p class="rating">⭐ 8.7 / 10</p>
-  <button onclick="info('Интерстеллар')">Толығырақ</button>
+<div class="card" data-category="film" data-title="Интерстеллар">
+<div class="poster">🚀</div>
+<div class="card-info">
+<h3>Интерстеллар</h3>
+<p>2014 · Фантастика</p>
+<button class="watch" onclick="openMovie('Интерстеллар')">Көру</button>
+</div>
 </div>
 
-<div class="card" data-title="Дюна" data-category="Фильм">
-  <div class="poster" style="background-image:url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=500')"></div>
-  <h3>Дюна</h3>
-  <p>Фантастика</p>
-  <p class="rating">⭐ 8.0 / 10</p>
-  <button onclick="info('Дюна')">Толығырақ</button>
+<div class="card" data-category="film" data-title="Дюна">
+<div class="poster">🏜️</div>
+<div class="card-info">
+<h3>Дюна</h3>
+<p>2021 · Фантастика</p>
+<button class="watch" onclick="openMovie('Дюна')">Көру</button>
+</div>
 </div>
 
-<div class="card" data-title="Бастау" data-category="Фильм">
-  <div class="poster" style="background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500')"></div>
-  <h3>Бастау</h3>
-  <p>Триллер</p>
-  <p class="rating">⭐ 8.8 / 10</p>
-  <button onclick="info('Бастау')">Толығырақ</button>
+<div class="card" data-category="film" data-title="Бастау">
+<div class="poster">🌀</div>
+<div class="card-info">
+<h3>Бастау</h3>
+<p>2010 · Триллер</p>
+<button class="watch" onclick="openMovie('Бастау')">Көру</button>
+</div>
 </div>
 
-<div class="card" data-title="Арыстан патша" data-category="Фильм">
-  <div class="poster" style="background-image:url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=500')"></div>
-  <h3>Арыстан патша</h3>
-  <p>Мультфильм</p>
-  <p class="rating">⭐ 8.5 / 10</p>
-  <button onclick="info('Арыстан патша')">Толығырақ</button>
+<div class="card" data-category="film" data-title="Арыстан патша">
+<div class="poster">🦁</div>
+<div class="card-info">
+<h3>Арыстан патша</h3>
+<p>2019 · Мультфильм</p>
+<button class="watch" onclick="openMovie('Арыстан патша')">Көру</button>
+</div>
 </div>
 
-<div class="card" data-title="Уэнсдей" data-category="Сериал">
-  <div class="poster" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500')"></div>
-  <h3>Уэнсдей</h3>
-  <p>Мистика · Сериал</p>
-  <p class="rating">⭐ 8.1 / 10</p>
-  <button onclick="info('Уэнсдей')">Толығырақ</button>
+<div class="card" data-category="series" data-title="Уэнсдей">
+<div class="poster">🖤</div>
+<div class="card-info">
+<h3>Уэнсдей</h3>
+<p>2022 · Сериал</p>
+<button class="watch" onclick="openMovie('Уэнсдей')">Көру</button>
+</div>
 </div>
 
-<div class="card" data-title="Ведьмак" data-category="Сериал">
-  <div class="poster" style="background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500')"></div>
-  <h3>Ведьмак</h3>
-  <p>Фэнтези · Сериал</p>
-  <p class="rating">⭐ 8.0 / 10</p>
-  <button onclick="info('Ведьмак')">Толығырақ</button>
+<div class="card" data-category="series" data-title="Ведьмак">
+<div class="poster">⚔️</div>
+<div class="card-info">
+<h3>Ведьмак</h3>
+<p>2019 · Сериал</p>
+<button class="watch" onclick="openMovie('Ведьмак')">Көру</button>
+</div>
 </div>
 
 </div>
+</main>
 
-<p id="empty">Мұндай фильм табылмады.</p>
-
+<section id="playerPage">
+<button class="back" onclick="home()">← Артқа қайту</button>
+<h2 id="movieTitle">Фильм атауы</h2>
+<video id="videoPlayer" controls playsinline>
+<source id="videoSource" src="" type="video/mp4">
+Браузер видео ойнатуды қолдамайды.
+</video>
+<p id="videoMessage">Бұл жерге өзіңе тиесілі немесе көрсетуге рұқсатың бар видеоның сілтемесі қосылады.</p>
 </section>
 
 <footer>
-  © 2026 KinoQ. Барлық құқықтар қорғалған.
-  <p>Кино әлемі осында!</p>
+© 2026 KinoQ. Барлық құқықтар қорғалған.
 </footer>
 
 <script>
-let category = 'Барлығы';
+let currentCategory = 'all';
 
-function filterMovies() {
-  let search = document.getElementById('search').value.toLowerCase();
-  let cards = document.querySelectorAll('.card');
-  let count = 0;
-
-  cards.forEach(card => {
-    let title = card.dataset.title.toLowerCase();
-    let type = card.dataset.category;
-
-    let matchesSearch = title.includes(search);
-    let matchesCategory =
-      category === 'Барлығы' || type === category;
-
-    if (matchesSearch && matchesCategory) {
-      card.style.display = 'block';
-      count++;
-    } else {
-      card.style.display = 'none';
-    }
-  });
-
-  document.getElementById('empty').style.display =
-    count === 0 ? 'block' : 'none';
+function openMovie(title){
+document.getElementById('catalog').style.display='none';
+document.getElementById('hero').style.display='none';
+document.getElementById('playerPage').style.display='block';
+document.getElementById('movieTitle').textContent=title;
+document.getElementById('videoPlayer').pause();
+document.getElementById('videoSource').src='';
+document.getElementById('videoPlayer').load();
+document.getElementById('videoMessage').textContent='Бұл фильмге рұқсат етілген видео сілтемесі әлі қосылған жоқ.';
+window.scrollTo(0,0);
 }
 
-function chooseCategory(value, button) {
-  category = value;
-
-  document.querySelectorAll('.filters button').forEach(btn => {
-    btn.classList.remove('active');
-  });
-
-  button.classList.add('active');
-  filterMovies();
+function home(){
+document.getElementById('catalog').style.display='block';
+document.getElementById('hero').style.display='block';
+document.getElementById('playerPage').style.display='none';
+document.getElementById('videoPlayer').pause();
+window.scrollTo(0,0);
 }
 
-function info(title) {
-  alert(title + ' — KinoQ фильмдер каталогы. Көрсетуге рұқсаты бар ресми сілтеме кейін қосылады.');
+function filterCategory(category,button){
+currentCategory=category;
+document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+filterMovies();
+}
+
+function filterMovies(){
+let search=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+let title=card.dataset.title.toLowerCase();
+let category=card.dataset.category;
+let matchesTitle=title.includes(search);
+let matchesCategory=currentCategory==='all'||category===currentCategory;
+card.style.display=matchesTitle&&matchesCategory?'block':'none';
+});
 }
 </script>
 
