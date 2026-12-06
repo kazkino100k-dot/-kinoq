@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KinoQ — Онлайн кинотеатр</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#19191f;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:30px;font-weight:bold;color:#ff3030}
+nav{color:#ddd;font-size:14px}
+.hero{padding:55px 20px;background:linear-gradient(90deg,#111,#29202b)}
+.hero h1{font-size:35px;margin:0 0 12px}
+.hero p{color:#ccc;line-height:1.5}
+.btn{background:#e52b36;color:white;padding:13px 22px;border:0;border-radius:7px;font-size:16px}
+section{padding:20px}
+section h2{font-size:22px}
+.movies{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card{background:#202027;border-radius:10px;overflow:hidden}
+.poster{height:190px;background:linear-gradient(145deg,#49252c,#15151d);display:flex;align-items:center;justify-content:center;font-size:38px}
+.card h3{padding:0 10px;font-size:16px}
+.card p{padding:0 10px;color:#aaa;font-size:13px}
+footer{text-align:center;padding:25px;color:#888}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">KinoQ</div>
+<nav>Басты бет　Фильмдер　Сериалдар</nav>
+</header>
+<div class="hero">
+<h1>Кино әлеміне қош келдің!</h1>
+<p>Өзіңе ұнайтын фильмдер мен сериалдарды KinoQ-дан тап.</p>
+<button class="btn" onclick="document.getElementById('films').scrollIntoView()">Фильмдерді көру</button>
+</div>
+<section id="films">
+<h2>🔥 Танымал фильмдер</h2>
+<div class="movies">
+<div class="card"><div class="poster">🎬</div><h3>Фильмдер әлемі</h3><p>КиноQ таңдауы</p></div>
+<div class="card"><div class="poster">🍿</div><h3>Жаңа кинолар</h3><p>КиноQ таңдауы</p></div>
+<div class="card"><div class="poster">⭐</div><h3>Үздік фильмдер</h3><p>КиноQ таңдауы</p></div>
+<div class="card"><div class="poster">🎥</div><h3>Сериалдар</h3><p>КиноQ таңдауы</p></div>
+</div>
+</section>
+<footer>© 2026 KinoQ. Барлық құқықтар қорғалған.</footer>
+</body>
+</html>
